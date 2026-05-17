@@ -1,0 +1,384 @@
+/* ════════════════════════════════════════════════════════════════════
+   HISSAB – Feuille de style principale
+   Architecture Logicielle – ESI SIQ 2025/2026
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ─── Variables ───────────────────────────────────────────────────── */
+:root {
+    --primary:     #1a237e;   /* Bleu marine ESI */
+    --primary-lt:  #283593;
+    --accent:      #0288d1;   /* Bleu clair */
+    --success:     #2e7d32;
+    --error:       #c62828;
+    --warning:     #f57f17;
+    --bg:          #f5f6fa;
+    --surface:     #ffffff;
+    --border:      #e0e3ef;
+    --text:        #212121;
+    --text-muted:  #757575;
+    --code-bg:     #eceff1;
+    --radius:      10px;
+    --shadow:      0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg:   0 4px 24px rgba(0,0,0,0.13);
+}
+
+/* ─── Reset & Base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.95em;
+    color: var(--primary);
+}
+
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ─── Header ──────────────────────────────────────────────────────── */
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 0 32px;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+    background: var(--accent);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.logo h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+}
+
+nav { display: flex; gap: 8px; }
+
+.nav-link {
+    color: rgba(255,255,255,0.8);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+}
+
+/* ─── Container ───────────────────────────────────────────────────── */
+.container {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ─── Cards ───────────────────────────────────────────────────────── */
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+/* ─── Intro card / Steps ──────────────────────────────────────────── */
+.intro-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-lt) 100%);
+    color: white;
+    border: none;
+}
+
+.intro-card h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.2);
+}
+
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.step {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.step-num {
+    background: var(--accent);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.step p { font-size: 0.88rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+.step-arrow { font-size: 1.5rem; color: rgba(255,255,255,0.5); }
+
+/* ─── Upload card ─────────────────────────────────────────────────── */
+.subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+.drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--bg);
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: var(--accent);
+    background: #e3f2fd;
+}
+
+.drop-icon { font-size: 3rem; margin-bottom: 10px; }
+.drop-zone p { color: var(--text-muted); margin: 6px 0; }
+.drop-sub { font-size: 0.85rem; }
+.fichier-nom { font-weight: 600; margin-top: 10px; font-size: 0.95rem; }
+
+.form-actions { margin-top: 20px; text-align: center; }
+
+/* ─── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
+    text-decoration: none;
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-primary  { background: var(--primary); color: white; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-lt); }
+.btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+.btn-ghost    { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+/* ─── Result cards ────────────────────────────────────────────────── */
+.success-card { border-left: 5px solid var(--success); }
+.error-card   { border-left: 5px solid var(--error); }
+
+.result-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.result-item.highlight {
+    background: #e8eaf6;
+    border-color: var(--primary);
+}
+
+.result-item.highlight-big {
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+    border-color: var(--success);
+    border-width: 2px;
+}
+
+.result-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.result-value { font-size: 1rem; color: var(--text); }
+.result-value.expression { font-family: 'Courier New', monospace; font-size: 1.1rem; font-weight: 600; color: var(--primary); }
+.result-value.big-result { font-size: 2rem; font-weight: 800; color: var(--success); }
+.result-value.ocr-text   { font-style: italic; color: var(--text-muted); font-size: 0.9rem; }
+
+.trace-saved {
+    margin-top: 14px;
+    color: var(--success);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.error-box {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.tips { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 14px; }
+.tips p { font-weight: 600; margin-bottom: 8px; }
+.tips ul { padding-left: 20px; }
+.tips li { margin-bottom: 4px; font-size: 0.9rem; }
+
+/* ─── History table ───────────────────────────────────────────────── */
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+.history-header h2 { margin: 0; padding: 0; border: none; }
+
+.count-info { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px; }
+
+.table-wrapper { overflow-x: auto; }
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.history-table th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.history-table tr:hover td { background: #f5f6fa; }
+.history-table tr:last-child td { border-bottom: none; }
+
+.id-cell   { color: var(--text-muted); font-size: 0.8rem; width: 40px; }
+.expr-cell { max-width: 250px; }
+.res-cell  { color: var(--success); font-size: 1.05rem; white-space: nowrap; }
+.file-cell { color: var(--text-muted); max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.date-cell { color: var(--text-muted); white-space: nowrap; }
+.ocr-cell  { color: var(--text-muted); max-width: 200px; }
+
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+}
+.empty-state p { margin-bottom: 12px; font-size: 1.05rem; }
+.empty-state .btn { margin-top: 8px; }
+
+/* ─── Footer ──────────────────────────────────────────────────────── */
+.footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 18px;
+    font-size: 0.82rem;
+    margin-top: auto;
+}
+
+.footer p + p { margin-top: 4px; }
+
+/* ─── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+    .header-inner { height: auto; padding: 12px 0; flex-direction: column; gap: 10px; }
+    .steps { flex-direction: column; }
+    .step-arrow { transform: rotate(90deg); }
+    .container { margin: 16px auto; gap: 16px; }
+    .card { padding: 20px 16px; }
+    .result-value.big-result { font-size: 1.5rem; }
+}
